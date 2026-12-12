@@ -1,0 +1,20 @@
+[package]
+name = "stickytodo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ab_glyph = "0.2.33"
+chrono = { version = "0.4.46", default-features = false, features = ["clock", "std"] }
+open = "5.4.5"
+serde_json = "1.0.157"
+softbuffer = "0.4.8"
+ureq = "3.6.0"
+winit = "0.30.13"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
